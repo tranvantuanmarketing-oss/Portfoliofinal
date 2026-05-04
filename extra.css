@@ -1,0 +1,206 @@
+/* ===== TIKTOK FLOATING LOGOS ===== */
+.tk-logo-float{position:fixed;pointer-events:none;z-index:0;opacity:.05}
+.tk-logo-float svg{width:100%;height:100%}
+.tk-logo-float.tl1{width:200px;height:200px;top:15%;left:5%;animation:tkFloat1 12s ease-in-out infinite}
+.tk-logo-float.tl2{width:150px;height:150px;bottom:20%;right:8%;animation:tkFloat2 15s ease-in-out infinite}
+.tk-logo-float.tl3{width:100px;height:100px;top:60%;left:50%;animation:tkFloat3 10s ease-in-out infinite}
+@keyframes tkFloat1{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-40px) rotate(8deg)}}
+@keyframes tkFloat2{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(30px) rotate(-5deg)}}
+@keyframes tkFloat3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,-30px) scale(1.1)}}
+
+/* ===== TIKTOK WATERMARK — BRIGHTER ===== */
+.tk-watermark{position:absolute;right:20px;top:20px;opacity:.08;pointer-events:none}
+.tk-watermark svg{width:80px;height:80px}
+
+/* ===== GLITCH TEXT EFFECT ===== */
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.glitch::before{animation:glitch1 3s infinite;color:var(--c);clip-path:inset(0 0 65% 0);transform:translate(-2px)}
+.glitch::after{animation:glitch2 3s infinite;color:var(--r);clip-path:inset(35% 0 0 0);transform:translate(2px)}
+@keyframes glitch1{0%,100%{transform:translate(-2px,0)}20%{transform:translate(2px,-1px)}40%{transform:translate(-1px,1px)}60%{transform:translate(1px,0)}80%{transform:translate(-2px,1px)}}
+@keyframes glitch2{0%,100%{transform:translate(2px,0)}20%{transform:translate(-2px,1px)}40%{transform:translate(1px,-1px)}60%{transform:translate(-1px,0)}80%{transform:translate(2px,-1px)}}
+
+/* ===== TIKTOK MUSIC NOTE ANIMATION ===== */
+.music-notes{position:absolute;right:40px;bottom:40px;pointer-events:none}
+.music-note{position:absolute;font-size:18px;opacity:0;animation:noteFloat 4s ease-out infinite}
+.music-note:nth-child(1){animation-delay:0s}
+.music-note:nth-child(2){animation-delay:1.3s;left:20px}
+.music-note:nth-child(3){animation-delay:2.6s;left:-10px}
+@keyframes noteFloat{0%{opacity:0;transform:translateY(0) rotate(0deg)}20%{opacity:.7}80%{opacity:.3}100%{opacity:0;transform:translateY(-80px) rotate(45deg) translateX(30px)}}
+
+/* ===== TESTIMONIAL / SOCIAL PROOF ===== */
+.social-proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.sp-card{padding:24px;position:relative}
+.sp-card::after{content:'\201D';position:absolute;top:12px;right:20px;font-size:60px;color:var(--c);opacity:.12;font-family:serif;line-height:1}
+.sp-quote{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:16px;font-style:italic}
+.sp-author{display:flex;align-items:center;gap:12px}
+.sp-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--r),var(--c));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff}
+.sp-name{font-size:12px;font-weight:700;color:var(--t1)}
+.sp-role{font-size:10px;color:var(--t3)}
+
+/* =================================================================
+   SECTION-SPECIFIC MARQUEE STRIPS — mỗi phần có dòng chữ chạy riêng
+   ================================================================= */
+.section-marquee{overflow:hidden;padding:14px 0;border-top:1px solid rgba(37,244,238,0.08);border-bottom:1px solid rgba(37,244,238,0.08);background:rgba(37,244,238,0.02)}
+.section-marquee .sm-track{display:flex;gap:60px;animation:smScroll 25s linear infinite;width:max-content}
+.section-marquee .sm-item{font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;white-space:nowrap;opacity:.35;transition:opacity .3s}
+.section-marquee .sm-item:hover{opacity:.8}
+/* Color variants */
+.section-marquee.sm-red .sm-item{color:var(--r)}
+.section-marquee.sm-cyan .sm-item{color:var(--c)}
+.section-marquee.sm-white .sm-item{color:var(--t2)}
+.section-marquee.sm-mix .sm-item:nth-child(odd){color:var(--r)}
+.section-marquee.sm-mix .sm-item:nth-child(even){color:var(--c)}
+/* Different speeds */
+.section-marquee.sm-fast .sm-track{animation-duration:18s}
+.section-marquee.sm-slow .sm-track{animation-duration:35s}
+.section-marquee.sm-reverse .sm-track{animation-direction:reverse}
+@keyframes smScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== MAIN TECH MARQUEE (hero) ===== */
+.marquee-wrap{overflow:hidden;padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:40px 0;background:rgba(37,244,238,0.015)}
+.marquee-track{display:flex;gap:40px;animation:marqueeScroll 20s linear infinite;width:max-content}
+.marquee-item{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--t2);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;opacity:.6;transition:opacity .3s}
+.marquee-item:hover{opacity:1}
+.marquee-item .mi-icon{font-size:18px}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== TIMELINE ===== */
+.timeline{position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--r),var(--c),var(--r))}
+.tl-item{position:relative;margin-bottom:32px}
+.tl-dot{position:absolute;left:-33px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--c);background:var(--b);box-shadow:0 0 10px rgba(37,244,238,.4)}
+.tl-dot.active{background:var(--c);box-shadow:0 0 20px var(--c)}
+.tl-date{font-size:10px;font-weight:800;color:var(--r);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.tl-title{font-size:15px;font-weight:800;margin-bottom:4px}
+.tl-desc{font-size:12px;color:var(--t2);line-height:1.6}
+
+/* ===== STATS COUNTER ===== */
+.counter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:32px}
+.counter-box{background:rgba(20,20,20,0.85);border:1px solid rgba(37,244,238,0.12);border-radius:14px;padding:20px;text-align:center;position:relative;overflow:hidden}
+.counter-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--r),var(--c))}
+.counter-num{font-size:28px;font-weight:900;letter-spacing:-1px;margin-bottom:4px}
+.counter-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3)}
+
+/* ===== TIKTOK STYLE BADGE ===== */
+.tk-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;background:rgba(254,44,85,.1);color:var(--r);border:1px solid rgba(254,44,85,.3)}
+.tk-badge.verified{background:rgba(37,244,238,.1);color:var(--c);border-color:rgba(37,244,238,.3)}
+.tk-badge svg{width:12px;height:12px}
+
+/* ===== ENHANCED NAV ===== */
+.nav-tk-icon{display:flex;align-items:center;gap:6px}
+.nav-tk-icon svg{width:20px;height:20px}
+
+/* ===== HERO ENHANCED ===== */
+.hero-verified{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 14px;border-radius:100px;font-size:11px;font-weight:700;background:rgba(37,244,238,.08);color:var(--c);border:1px solid rgba(37,244,238,.25)}
+.hero-verified svg{width:14px;height:14px;fill:var(--c)}
+
+/* ===== CTA SECTION ===== */
+.cta-section{text-align:center;padding:80px 5vw;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(254,44,85,.08) 0%,transparent 70%)}
+.cta-big{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-2px;margin-bottom:16px}
+.cta-sub{font-size:14px;color:var(--t2);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+
+/* ===== STEP IMAGES ===== */
+.step-img{margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.step-img img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px}
+.step-img:hover{border-color:var(--c);box-shadow:0 0 15px rgba(37,244,238,0.2)}
+
+/* =================================================================
+   ADD MEDIA BUTTON — nút "+" thêm ảnh/video
+   ================================================================= */
+.add-media-btn{display:none;width:100%;padding:14px;border:2px dashed rgba(37,244,238,0.3);border-radius:12px;background:rgba(37,244,238,0.03);color:var(--c);font-family:'Be Vietnam Pro',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .3s;margin-top:12px;text-align:center;letter-spacing:1px}
+.add-media-btn:hover{background:rgba(37,244,238,0.08);border-color:var(--c);box-shadow:0 0 20px rgba(37,244,238,0.15)}
+.add-media-btn svg{width:16px;height:16px;vertical-align:middle;margin-right:6px;stroke:var(--c);fill:none;stroke-width:2}
+body.edit-mode .add-media-btn{display:flex;align-items:center;justify-content:center}
+
+/* =================================================================
+   UNIQUE SECTION ANIMATIONS — hiệu ứng riêng từng phần
+   ================================================================= */
+/* Process — slide from left */
+#process.reveal.active .step-card{animation:slideFromLeft .6s ease-out forwards;opacity:0}
+#process.reveal.active .step-card:nth-child(1){animation-delay:.1s}
+#process.reveal.active .step-card:nth-child(2){animation-delay:.2s}
+#process.reveal.active .step-card:nth-child(3){animation-delay:.3s}
+#process.reveal.active .step-card:nth-child(4){animation-delay:.4s}
+@keyframes slideFromLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+
+/* Case Study — scale pop */
+#casestudy.reveal.active .cs-card{animation:scalePop .7s cubic-bezier(.34,1.56,.64,1) forwards;opacity:0}
+#casestudy.reveal.active .cs-card:nth-child(2){animation-delay:.25s}
+@keyframes scalePop{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
+
+/* Skills — slide from right */
+#skills.reveal.active .skill-card{animation:slideFromRight .6s ease-out forwards;opacity:0}
+#skills.reveal.active .skill-card:nth-child(2){animation-delay:.2s}
+@keyframes slideFromRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+/* Proof — fade up stagger */
+#proof.reveal.active .proof-card{animation:fadeUp .5s ease-out forwards;opacity:0}
+#proof.reveal.active .proof-card:nth-child(1){animation-delay:.1s}
+#proof.reveal.active .proof-card:nth-child(2){animation-delay:.25s}
+#proof.reveal.active .proof-card:nth-child(3){animation-delay:.4s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* Leadership — rotate in */
+#leadership.reveal.active .flow-card,
+#leadership.reveal.active .result-card{animation:rotateIn .6s ease-out forwards;opacity:0}
+#leadership.reveal.active .result-card{animation-delay:.15s}
+@keyframes rotateIn{from{opacity:0;transform:perspective(600px) rotateY(-8deg) translateX(-20px)}to{opacity:1;transform:perspective(600px) rotateY(0) translateX(0)}}
+
+/* Counters — count bounce */
+.counter-box{animation:none}
+section.reveal.active .counter-box{animation:counterBounce .5s cubic-bezier(.34,1.56,.64,1) forwards;opacity:0}
+section.reveal.active .counter-box:nth-child(1){animation-delay:.05s}
+section.reveal.active .counter-box:nth-child(2){animation-delay:.1s}
+section.reveal.active .counter-box:nth-child(3){animation-delay:.15s}
+section.reveal.active .counter-box:nth-child(4){animation-delay:.2s}
+section.reveal.active .counter-box:nth-child(5){animation-delay:.25s}
+section.reveal.active .counter-box:nth-child(6){animation-delay:.3s}
+@keyframes counterBounce{from{opacity:0;transform:scale(.7) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* Timeline — slide in from left stagger */
+.tl-item{opacity:0;transform:translateX(-30px);transition:all .5s ease-out}
+section.reveal.active .tl-item{opacity:1;transform:translateX(0)}
+section.reveal.active .tl-item:nth-child(1){transition-delay:.1s}
+section.reveal.active .tl-item:nth-child(2){transition-delay:.25s}
+section.reveal.active .tl-item:nth-child(3){transition-delay:.4s}
+
+/* Social Proof — flip in */
+.sp-card{animation:none}
+section.reveal.active .sp-card{animation:flipIn .6s ease-out forwards;opacity:0}
+section.reveal.active .sp-card:nth-child(1){animation-delay:.1s}
+section.reveal.active .sp-card:nth-child(2){animation-delay:.2s}
+section.reveal.active .sp-card:nth-child(3){animation-delay:.3s}
+@keyframes flipIn{from{opacity:0;transform:perspective(600px) rotateX(-15deg) translateY(20px)}to{opacity:1;transform:perspective(600px) rotateX(0) translateY(0)}}
+
+/* =================================================================
+   FOOTER ANIMATED — contact chạy hiệu ứng
+   ================================================================= */
+.footer-marquee{overflow:hidden;margin:20px 0;padding:12px 0;border-top:1px solid rgba(254,44,85,0.15);border-bottom:1px solid rgba(254,44,85,0.15)}
+.footer-marquee .fm-track{display:flex;gap:60px;animation:fmScroll 15s linear infinite;width:max-content}
+.footer-marquee .fm-item{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.footer-marquee .fm-item a{color:var(--c);text-decoration:none;transition:color .3s,text-shadow .3s}
+.footer-marquee .fm-item a:hover{color:#fff;text-shadow:0 0 15px var(--c)}
+.footer-marquee .fm-item .fm-dot{width:4px;height:4px;border-radius:50%;background:var(--r);box-shadow:0 0 6px var(--r);animation:pulse 1.5s infinite}
+@keyframes fmScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Footer CTA buttons */
+.footer-cta{display:flex;justify-content:center;gap:16px;margin:24px 0;flex-wrap:wrap}
+.footer-cta a{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:100px;font-size:12px;font-weight:700;text-decoration:none;transition:all .3s;letter-spacing:.5px}
+.footer-cta .f-email{background:linear-gradient(135deg,var(--r),#ff6b81);color:#fff;box-shadow:0 4px 20px rgba(254,44,85,0.4)}
+.footer-cta .f-email:hover{box-shadow:0 6px 30px rgba(254,44,85,0.6);transform:translateY(-2px)}
+.footer-cta .f-phone{background:rgba(37,244,238,0.08);color:var(--c);border:1px solid rgba(37,244,238,0.3);box-shadow:0 4px 15px rgba(37,244,238,0.1)}
+.footer-cta .f-phone:hover{background:rgba(37,244,238,0.15);box-shadow:0 6px 25px rgba(37,244,238,0.3);transform:translateY(-2px)}
+
+/* ===== BRIGHTER BACKGROUND DETAILS ===== */
+/* Make grid pattern more visible */
+body::before{background:linear-gradient(rgba(37,244,238,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(37,244,238,0.05) 1px,transparent 1px)!important;background-size:40px 40px!important}
+/* Brighter section dividers */
+.section-divider{height:2px!important;background:linear-gradient(90deg,transparent,rgba(37,244,238,0.3),rgba(254,44,85,0.2),transparent)!important;box-shadow:0 0 15px rgba(37,244,238,0.15)!important}
+/* Brighter card borders */
+.cyber-card{border-color:rgba(37,244,238,0.12)!important}
+.cyber-card:hover{border-color:rgba(37,244,238,0.5)!important;box-shadow:0 10px 40px rgba(37,244,238,0.12)!important}
+/* Subtle ambient glow per section */
+section{position:relative}
+section::after{content:'';position:absolute;top:50%;left:50%;width:300px;height:300px;background:radial-gradient(circle,rgba(37,244,238,0.03) 0%,transparent 70%);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:-1}
